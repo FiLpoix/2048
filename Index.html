@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048</title>
+    <link rel="icon" type="image/png" href="assets/icon.jpg" sizes="16x16">
+    <link rel="shortcut icon" href="assets/icon.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>2048</h1>
+    <hr>
+    <h2>Score: <span id='score'>0</span></h2>
+    <div id='board'></div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay">
+        <div id="game-over-box">
+            <p id="game-over-emoji">😵</p>
+            <h2>Game Over!</h2>
+            <p class="go-label">Pontuação final</p>
+            <p id="final-score">0</p>
+            <button id="restart-btn" onclick="restartGame()">Jogar Novamente</button>
+        </div>
+    </div>
+</body>
+</html>

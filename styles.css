@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+
+body {
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    text-align: center;
+    background-color: #0F0F0F;
+    color: #fff;
+}
+
+hr {
+    width: 500px;
+    border-color: #333;
+}
+
+#board {
+    width: 400px;
+    height: 400px;
+    background-color: #1A1A1A;
+    border: 6px solid #2A2A2A;
+    border-radius: 12px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ===================== TILE BASE ===================== */
+
+.tile {
+    width: 90px;
+    height: 90px;
+    margin: 4px;
+    border-radius: 8px;
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    /* Base transition for color/background changes */
+    transition: background-color 0.1s ease, background-image 0.1s ease;
+}
+
+/* ===================== ANIMATIONS ===================== */
+
+/* New tile spawning: scale in from 0 with a small overshoot */
+@keyframes tileAppear {
+    0%   { transform: scale(0);    opacity: 0; }
+    70%  { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Merge pop: quick scale up then back */
+@keyframes tileMerge {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.18); }
+    70%  { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.tile-new {
+    animation: tileAppear 0.18s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+.tile-merged {
+    animation: tileMerge 0.2s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+/* ===================== CORES MODERNAS ===================== */
+
+.x2, .x4 {
+    background-color: #E5E7EB;
+    color: #374151;
+}
+
+.x8, .x16 {
+    background-color: #60A5FA;
+    color: #fff;
+}
+
+.x32, .x64 {
+    background-color: #34D399;
+    color: #fff;
+}
+
+.x128, .x256 {
+    background-color: #A78BFA;
+    color: #fff;
+}
+
+.x512 {
+    background-color: #C084FC;
+    color: #fff;
+}
+
+.x1024 {
+    background-color: #F472B6;
+    color: #fff;
+}
+
+.x2048 {
+    background-image: linear-gradient(135deg, #FB923C, #FACC15);
+    color: #1F2937;
+    font-size: 36px;
+}
+
+.x4096 {
+    background-image: linear-gradient(135deg, #67E8F9, #22D3EE);
+    color: #1F2937;
+    font-size: 34px;
+}
+
+.x8192 {
+    background-image: linear-gradient(135deg, #C026D3, #EC4899);
+    color: #fff;
+    font-size: 32px;
+}
+
+/* ===================== GAME OVER OVERLAY ===================== */
+
+#game-over-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+
+    /* Hidden by default */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+#game-over-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+@keyframes boxIn {
+    0%   { transform: scale(0.7) translateY(20px); opacity: 0; }
+    70%  { transform: scale(1.04) translateY(-4px); }
+    100% { transform: scale(1) translateY(0);      opacity: 1; }
+}
+
+#game-over-box {
+    background: #1A1A1A;
+    border: 2px solid #333;
+    border-radius: 20px;
+    padding: 48px 56px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    min-width: 280px;
+
+    /* Animate in when overlay becomes visible */
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+    transition: none;
+}
+
+#game-over-overlay.visible #game-over-box {
+    animation: boxIn 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 0.05s forwards;
+}
+
+#game-over-emoji {
+    font-size: 52px;
+    margin: 0 0 4px;
+    line-height: 1;
+}
+
+#game-over-box h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 8px 0 20px;
+    background: linear-gradient(135deg, #FB923C, #FACC15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.go-label {
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+
+#final-score {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 32px;
+}
+
+#restart-btn {
+    background: linear-gradient(135deg, #FB923C, #FACC15);
+    color: #1F2937;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 4px 16px rgba(251, 146, 60, 0.4);
+}
+
+#restart-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(251, 146, 60, 0.55);
+}
+
+#restart-btn:active {
+    transform: scale(0.97);
+}
